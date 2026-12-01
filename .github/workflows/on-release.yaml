@@ -48,9 +48,8 @@ jobs:
       id-token: write
     steps:
       - name: Update docs repo
-        uses: qctrl/reusable-workflows/.github/actions/docs/update-docs@actions/docs/update-docs/v2
+        uses: qctrl/reusable-workflows/.github/actions/docs/update-docs@infra-3773-remaining-vault-contracts
         with:
           source_branch: master
           target_branch: master
-          vault-role-id: ${{ secrets.VAULT_ROLE_ID }}
-          vault-secret-id: ${{ secrets.VAULT_SECRET_ID }}
+          doppler-identity-id: ${{ secrets.DOPPLER_IDENTITY_ID }}
