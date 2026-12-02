@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     container: qctrl/ci-images:python-3.12-ci
     steps:
-      - uses: actions/checkout@v7
+      - uses: qctrl/reusable-workflows/.github/actions/github/checkout@actions/github/checkout/v1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -42,10 +42,11 @@ jobs:
 
   update_documentation:
     runs-on: ubuntu-latest
-    container: qctrl/ci-images:python-3.12-ci
+    container: ghcr.io/qctrl/container-images/ci/python:3.12
     permissions:
       contents: read
       id-token: write
+      packages: read
     steps:
       - name: Update docs repo
         uses: qctrl/reusable-workflows/.github/actions/docs/update-docs@infra-3773-remaining-vault-contracts
