@@ -6,51 +6,25 @@ on:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
-    container: qctrl/ci-images:python-3.12-ci
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - name: Download CI tool
-        shell: bash
-        run: |
-          curl -sSL http://ci.q-ctrl.com | bash -
-      - name: Vault Login
-        run: |
-          ./ci vault login -r ${{ secrets.VAULT_ROLE_ID }} -s ${{ secrets.VAULT_SECRET_ID }}
-      - name: Inject environment variables
-        run: |
-          ./ci env prepareGitHub
-      - name: Update version in code
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config --global --add safe.directory $GITHUB_WORKSPACE
-          git config --global user.email "robot-github@q-ctrl.com"
-          git config --global user.name "Q-CTRL Robot"
-          /scripts/housekeeping.sh
-      - name: Publish publicly
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          /scripts/publish-release-publicly.sh
-      - name: Publish internally
-        run: |
-          /scripts/publish-release-internally.sh
+    uses: qctrl/reusable-workflows/.github/workflows/poetry-release.yaml@workflows/poetry-release/v4
+    secrets:
+      vault-role-id: ${{ secrets.VAULT_ROLE_ID }}
+      vault-secret-id: ${{ secrets.VAULT_SECRET_ID }}
+    with:
+      container: ghcr.io/qctrl/container-images/ci/python/poetry:3.12
+      publish-publicly: true
 
   update_documentation:
     runs-on: ubuntu-latest
-    container: qctrl/ci-images:python-3.12-ci
+    container: ghcr.io/qctrl/container-images/ci/python:3.12
     permissions:
       contents: read
       id-token: write
+      packages: read
     steps:
       - name: Update docs repo
-        uses: qctrl/reusable-workflows/.github/actions/docs/update-docs@actions/docs/update-docs/v2
+        uses: qctrl/reusable-workflows/.github/actions/docs/update-docs@infra-3773-remaining-vault-contracts
         with:
           source_branch: master
           target_branch: master
-          vault-role-id: ${{ secrets.VAULT_ROLE_ID }}
-          vault-secret-id: ${{ secrets.VAULT_SECRET_ID }}
+          doppler-identity-id: ${{ secrets.DOPPLER_IDENTITY_ID }}
