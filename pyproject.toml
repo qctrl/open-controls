@@ -61,7 +61,7 @@ packages = [
 
 [tool.poetry.dependencies]
 python = ">=3.12,<3.15"
-numpy = ">=2.5.3"
+numpy = ">=2.5.5"
 
 [tool.poetry.group.dev.dependencies]
 mypy = "^1.8.0"
@@ -71,6 +71,8 @@ ruff = "^0.6.0"
 sphinx = "^5.0.0"
 tomli = "^2.0.1"
 sphinx-markdown-builder = "^0.6.7"
+# Older versions fail when Node.js's release index includes prereleases.
+nodeenv = ">=1.11.1"
 
 [tool.poetry.urls]
 LinkedIn = "https://www.linkedin.com/company/q-ctrl/"
