@@ -71,6 +71,8 @@ ruff = "^0.6.0"
 sphinx = "^5.0.0"
 tomli = "^2.0.1"
 sphinx-markdown-builder = "^0.6.7"
+# Older versions fail when Node.js's release index includes prereleases.
+nodeenv = ">=1.11.1"
 
 [tool.poetry.urls]
 LinkedIn = "https://www.linkedin.com/company/q-ctrl/"
